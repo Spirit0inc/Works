@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог товаров - DigitalCORP</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="catalog.css">
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="loading.css">
+    <link rel="stylesheet" href="notifications.css">
+    <link rel="stylesheet" href="enhanced.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-brand">
+                <a href="index.html" class="logo">DigitalCORP</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html#home">Главная</a></li>
+                <li><a href="index.html#products">Товары</a></li>
+                <li><a href="index.html#about">О нас</a></li>
+                <li><a href="index.html#contact">Контакты</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn-search">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M21 21L16.514 16.506L21 21ZM19 10.5C19 15.194 15.194 19 10.5 19C5.806 19 2 15.194 2 10.5C2 5.806 5.806 2 10.5 2C15.194 2 19 5.806 19 10.5Z" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                </button>
+                <button class="btn-cart" onclick="openCart()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M3 3H5L5.4 5M7 13H17L21 5H5.4M7 13L5.4 5M7 13L4.7 15.3C4.3 15.7 4.6 16.4 5.2 16.4H17M17 16C16.4 16 16 16.4 16 17C16 17.6 16.4 18 17 18C17.6 18 18 17.6 18 17C18 16.4 17.6 16 17 16ZM9 17C9 17.6 8.6 18 8 18C7.4 18 7 17.6 7 17C7 16.4 7.4 16 8 16C8.6 16 9 16.4 9 17Z" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    <span class="cart-count">0</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Catalog Section -->
+    <section class="catalog">
+        <div class="container">
+            <h1 class="section-title">Каталог товаров</h1>
+
+            <!-- Search and Filters -->
+            <div class="catalog-controls">
+                <!-- Search Bar -->
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Поиск товаров..." class="search-input">
+                    <button class="search-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M21 21L16.514 16.506L21 21ZM19 10.5C19 15.194 15.194 19 10.5 19C5.806 19 2 15.194 2 10.5C2 5.806 5.806 2 10.5 2C15.194 2 19 5.806 19 10.5Z" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Filters -->
+                <div class="filters-container">
+                    <!-- Category Filter -->
+                    <div class="filter-group">
+                        <label>Категория:</label>
+                        <select id="categoryFilter" class="filter-select">
+                            <option value="all">Все категории</option>
+                            <option value="smartphones">Смартфоны</option>
+                            <option value="laptops">Ноутбуки</option>
+                            <option value="tablets">Планшеты</option>
+                            <option value="headphones">Наушники</option>
+                        </select>
+                    </div>
+
+                    <!-- Manufacturer Filter -->
+                    <div class="filter-group">
+                        <label>Производитель:</label>
+                        <select id="manufacturerFilter" class="filter-select">
+                            <option value="all">Все производители</option>
+                            <option value="apple">Apple</option>
+                            <option value="samsung">Samsung</option>
+                            <option value="sony">Sony</option>
+                        </select>
+                    </div>
+
+                    <!-- Price Range -->
+                    <div class="filter-group">
+                        <label>Цена:</label>
+                        <div class="price-range">
+                            <input type="number" id="minPrice" placeholder="От" class="price-input">
+                            <span>-</span>
+                            <input type="number" id="maxPrice" placeholder="До" class="price-input">
+                        </div>
+                    </div>
+
+                    <!-- Sort -->
+                    <div class="filter-group">
+                        <label>Сортировка:</label>
+                        <select id="sortFilter" class="filter-select">
+                            <option value="default">По умолчанию</option>
+                            <option value="price-asc">Цена: по возрастанию</option>
+                            <option value="price-desc">Цена: по убыванию</option>
+                            <option value="name">По названию</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Count -->
+            <div class="results-info">
+                <p id="resultsCount">Найдено товаров: <span id="productCount">0</span></p>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="products-grid" id="catalogGrid">
+                <!-- Products will be loaded by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Корзина</h2>
+                <button class="modal-close" onclick="closeCart()">&times;</button>
+            </div>
+            <div id="cartItems" class="cart-items">
+                <!-- Cart items will be loaded here -->
+            </div>
+            <div class="cart-total">
+                <strong>Итого: <span id="cartTotal">0 ₽</span></strong>
+            </div>
+            <div class="cart-actions">
+                <button class="btn btn-secondary" onclick="closeCart()">Продолжить покупки</button>
+                <button class="btn btn-primary" onclick="openCheckout()">Оформить заказ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Оформление заказа</h2>
+                <button class="modal-close" onclick="closeCheckout()">&times;</button>
+            </div>
+            <form id="checkoutForm" class="checkout-form">
+                <div class="form-group">
+                    <label for="name">Имя</label>
+                    <input type="text" id="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Телефон</label>
+                    <input type="tel" id="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="address">Адрес доставки</label>
+                    <textarea id="address" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="payment">Способ оплаты</label>
+                    <select id="payment" required>
+                        <option value="card">Банковская карта</option>
+                        <option value="cash">Наличными при получении</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Подтвердить заказ</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="notifications.js"></script>
+    <script src="favorites.js"></script>
+    <script src="theme.js"></script>
+    <script src="catalog.js"></script>
+</body>
+</html>

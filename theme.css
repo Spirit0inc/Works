@@ -1,0 +1,61 @@
+/* Dark theme variables */
+:root[data-theme="dark"] {
+    --primary: #8b5cf6;
+    --primary-dark: #7c3aed;
+    --secondary: #374151;
+    --text: #f9fafb;
+    --text-light: #d1d5db;
+    --background: #111827;
+    --surface: #1f2937;
+    --border: #374151;
+    --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+/* Theme toggle button */
+.theme-toggle {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    margin-right: 0.5rem;
+}
+
+.theme-toggle:hover {
+    background: var(--surface);
+    transform: scale(1.1);
+}
+
+/* Dark theme specific adjustments */
+[data-theme="dark"] .header {
+    background: rgba(17, 24, 39, 0.95);
+    border-bottom-color: var(--border);
+}
+
+[data-theme="dark"] .floating-card {
+    background: var(--surface);
+    border-color: var(--border);
+}
+
+[data-theme="dark"] .modal-content {
+    background: var(--surface);
+}
+
+[data-theme="dark"] .search-input,
+[data-theme="dark"] .filter-select,
+[data-theme="dark"] .price-input {
+    background: var(--background);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+[data-theme="dark"] .form-group input,
+[data-theme="dark"] .form-group select,
+[data-theme="dark"] .form-group textarea {
+    background: var(--background);
+    color: var(--text);
+    border-color: var(--border);
+}
